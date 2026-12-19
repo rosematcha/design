@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -37,6 +37,21 @@ describe('package exports', () => {
         const full = resolve(ROOT, rel);
         expect(existsSync(full), `${subpath} -> ${rel} must exist`).toBe(true);
       }
+    }
+  });
+
+  it('exports every top-level module in src/', () => {
+    const exportedImports = new Set(
+      Object.values(pkg.exports).flatMap((target) => collectTargets(target)),
+    );
+    const srcFiles = readdirSync(resolve(ROOT, 'src')).filter((file) =>
+      file.endsWith('.ts'),
+    );
+    for (const file of srcFiles) {
+      const built = `./dist/${file.replace(/\.ts$/, '.js')}`;
+      expect(exportedImports.has(built), `${file} should be exported in package.json`).toBe(
+        true,
+      );
     }
   });
 });
