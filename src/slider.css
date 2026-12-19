@@ -1,0 +1,61 @@
+.rm-slider {
+  flex: 1;
+  position: relative;
+  height: 44px;
+  min-width: 0;
+}
+
+.rm-slider input[type="range"] {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: grab;
+  appearance: none;
+}
+
+.rm-slider input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 44px;
+}
+
+.rm-slider input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 44px;
+  border: 0;
+}
+
+.rm-slider:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+}
+
+.rm-slider::before,
+.rm-slider::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.rm-slider::before {
+  left: 10px;
+  right: 10px;
+  height: 3px;
+  background: linear-gradient(
+    to right,
+    var(--accent) calc(var(--p, 0%) - 13px),
+    transparent calc(var(--p, 0%) - 13px) calc(var(--p, 0%) + 13px),
+    color-mix(in srgb, var(--ink) 48%, var(--paper)) calc(var(--p, 0%) + 13px)
+  );
+}
+
+.rm-slider::after {
+  width: 18px;
+  height: 18px;
+  background: var(--ink);
+  border-radius: 50%;
+  left: calc(var(--p, 0%) + var(--adjust, 1px));
+}

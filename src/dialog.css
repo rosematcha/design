@@ -1,0 +1,79 @@
+html:has(dialog.rm-dialog[open]) {
+  overflow: hidden;
+}
+
+dialog.rm-dialog {
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 440 17px/1.45 var(--copy);
+  width: min(416px, calc(100vw - 40px));
+  border: 1px solid color-mix(in srgb, var(--ink) 19%, transparent);
+  border-radius: 4px;
+  box-shadow: 0 20px 60px #0006;
+}
+
+dialog.rm-dialog::backdrop {
+  background: #0c0609a6;
+}
+
+dialog.rm-dialog h2,
+dialog.rm-dialog p {
+  margin: 0;
+}
+
+dialog.rm-dialog h2 {
+  font: 680 29px/1.12 var(--heading);
+  letter-spacing: -0.04em;
+}
+
+.rm-dialog-body {
+  display: grid;
+  padding: 26px;
+  gap: 14px;
+}
+
+.rm-dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 0;
+  padding: 0 24px 18px;
+  background: transparent;
+  box-shadow: none;
+}
+
+dialog.rm-dialog input {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  background: var(--paper);
+  font: inherit;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+
+dialog.rm-dialog :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+[data-contrast] dialog.rm-dialog {
+  border-color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.rm-dialog[open] {
+    animation: rm-dialog-appear 130ms ease-out;
+  }
+
+  @keyframes rm-dialog-appear {
+    from {
+      opacity: 0.5;
+      transform: translateY(3px);
+    }
+  }
+}

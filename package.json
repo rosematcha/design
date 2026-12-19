@@ -47,6 +47,17 @@
     },
     "./warning.css": "./dist/warning.css",
     "./empty.css": "./dist/empty.css",
+    "./slider.css": "./dist/slider.css",
+    "./slider": {
+      "types": "./dist/slider.d.ts",
+      "import": "./dist/slider.js"
+    },
+    "./switch.css": "./dist/switch.css",
+    "./dialog.css": "./dist/dialog.css",
+    "./dialog": {
+      "types": "./dist/dialog.d.ts",
+      "import": "./dist/dialog.js"
+    },
     "./icons": {
       "types": "./dist/icons.d.ts",
       "import": "./dist/icons.js"
