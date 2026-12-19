@@ -1,0 +1,51 @@
+.rm-radio {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  cursor: pointer;
+  position: relative;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.rm-radio input[type="radio"] {
+  appearance: none;
+  flex: none;
+  width: 21px;
+  height: 21px;
+  border: 1.5px solid var(--edge);
+  margin: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  transition: border-color var(--duration);
+}
+
+.rm-radio input[type="radio"]:checked {
+  border-color: var(--accent);
+}
+
+.rm-radio input[type="radio"]:checked::before {
+  content: "";
+  width: 13px;
+  height: 12px;
+  border-radius: 63% 43% 60% 48%;
+  background: var(--accent);
+  transform: rotate(-22deg);
+  animation: rm-ink 165ms ease-out;
+}
+
+@keyframes rm-ink {
+  from {
+    transform: rotate(-48deg) scale(0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-radio input[type="radio"]:checked::before {
+    animation: none;
+  }
+}

@@ -1,0 +1,60 @@
+.rm-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+  position: relative;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.rm-checkbox input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  width: 21px;
+  height: 21px;
+  border: 1.5px solid var(--edge);
+  margin: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  background: var(--paper);
+  transition: background-color var(--duration);
+}
+
+.rm-checkbox input[type="checkbox"]:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.rm-checkbox svg {
+  position: absolute;
+  left: 2px;
+  width: 17px;
+  height: 17px;
+  color: var(--paper);
+  visibility: hidden;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.rm-checkbox input[type="checkbox"]:checked + svg {
+  visibility: visible;
+}
+
+.rm-checkbox input[type="checkbox"]:checked + svg path {
+  stroke-dasharray: 1;
+  animation: rm-mark 165ms ease-out;
+}
+
+@keyframes rm-mark {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-checkbox input[type="checkbox"]:checked + svg path {
+    animation: none;
+  }
+}

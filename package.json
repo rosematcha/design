@@ -13,6 +13,23 @@
     "./base.css": "./dist/base.css",
     "./fonts/personal.css": "./dist/fonts/personal.css",
     "./fonts/professional.css": "./dist/fonts/professional.css",
+    "./button.css": "./dist/button.css",
+    "./button": {
+      "types": "./dist/button.d.ts",
+      "import": "./dist/button.js"
+    },
+    "./field.css": "./dist/field.css",
+    "./field": {
+      "types": "./dist/field.d.ts",
+      "import": "./dist/field.js"
+    },
+    "./menu.css": "./dist/menu.css",
+    "./menu": {
+      "types": "./dist/menu.d.ts",
+      "import": "./dist/menu.js"
+    },
+    "./checkbox.css": "./dist/checkbox.css",
+    "./radio.css": "./dist/radio.css",
     "./icons": {
       "types": "./dist/icons.d.ts",
       "import": "./dist/icons.js"
