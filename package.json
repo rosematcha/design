@@ -47,6 +47,7 @@
     },
     "./warning.css": "./dist/warning.css",
     "./empty.css": "./dist/empty.css",
+    "./skeleton.css": "./dist/skeleton.css",
     "./slider.css": "./dist/slider.css",
     "./slider": {
       "types": "./dist/slider.d.ts",

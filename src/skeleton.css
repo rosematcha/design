@@ -1,0 +1,25 @@
+/* Still placeholder rows. Set --rm-skeleton-row to the height of the row being replaced so nothing moves when content lands. */
+.rm-skeleton {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: var(--rm-skeleton-row, 44px);
+  border-bottom: 1px solid var(--line);
+}
+
+.rm-skeleton > i {
+  width: var(--w, 40%);
+  height: 11px;
+  flex: none;
+  border-radius: 3px;
+  background: var(--line);
+}
+
+.rm-skeleton > i.rm-skeleton-icon {
+  width: 19px;
+  height: 19px;
+}
+
+.rm-skeleton > i.rm-skeleton-end {
+  margin-left: auto;
+}
