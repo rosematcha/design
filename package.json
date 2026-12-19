@@ -8,7 +8,12 @@
   "files": [
     "dist"
   ],
-  "exports": {},
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./base.css": "./dist/base.css",
+    "./fonts/personal.css": "./dist/fonts/personal.css",
+    "./fonts/professional.css": "./dist/fonts/professional.css"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",

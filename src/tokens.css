@@ -1,0 +1,64 @@
+:root {
+  color-scheme: dark;
+  --heading: "Bricolage Grotesque", sans-serif;
+  --copy: "Outfit", sans-serif;
+  --duration: 120ms;
+  --pink: #ffafbd;
+  --green: #a7dfae;
+  --yellow: #ffee71;
+  --paper: #2b1b20;
+  --ink: #fff4f6;
+  --light: #b95367;
+  --accent: var(--pink);
+  --line: color-mix(in srgb, var(--ink) 17%, transparent);
+  --muted: color-mix(in srgb, var(--ink) 76%, var(--paper));
+  --edge: color-mix(in srgb, var(--ink) 46%, var(--paper));
+  --layer: color-mix(in srgb, var(--paper) 92%, var(--ink));
+  --wash: color-mix(in srgb, var(--accent) 12%, var(--paper));
+  --gut: max(clamp(16px, 4vw, 44px), calc(50vw - 520px));
+}
+
+:root[data-project="professional"] {
+  --heading: "Space Grotesk", sans-serif;
+  --copy: "Public Sans", sans-serif;
+}
+
+:root[data-palette="Clover"] {
+  --paper: #15251c;
+  --ink: #f3fff4;
+  --light: #418960;
+  --accent: var(--green);
+}
+
+:root[data-palette="Primrose"] {
+  --paper: #222115;
+  --ink: #fffcef;
+  --light: #978f30;
+  --accent: var(--yellow);
+}
+
+:root[data-light] {
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #191419;
+  --light: transparent;
+  --pink: #922346;
+  --green: #16592d;
+  --yellow: #605400;
+}
+
+:root[data-contrast] {
+  --paper: light-dark(white, black);
+  --ink: light-dark(black, white);
+  --light: transparent;
+  --muted: var(--ink);
+  --edge: var(--ink);
+  --line: var(--ink);
+  --layer: var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration: 0ms;
+  }
+}

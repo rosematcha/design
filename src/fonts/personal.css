@@ -1,0 +1,11 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./bricolage-grotesque.woff2") format("woff2");
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("./outfit.woff2") format("woff2");
+  font-weight: 100 900;
+}

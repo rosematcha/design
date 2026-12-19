@@ -1,0 +1,112 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  background: var(--paper);
+  scrollbar-color: color-mix(in srgb, var(--ink) 46%, var(--paper)) transparent;
+  scrollbar-width: thin;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font: 450 16px/1.4 var(--copy);
+  font-variant-numeric: tabular-nums;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse 75% 400px at 78% 0,
+      color-mix(in srgb, var(--light) 38%, transparent),
+      transparent
+    ) no-repeat,
+    var(--paper);
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.055;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='155' height='155'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='3'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h155v155H0z'/%3E%3C/svg%3E");
+}
+
+[data-contrast] body::before {
+  display: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.rm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+button,
+input,
+select {
+  font: 500 15px var(--copy);
+  color: var(--ink);
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+}
+
+/* Plain page chrome hides the page title visually; Dressed exposes it. */
+.rm-page-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+  padding: 0;
+}
+
+[data-chrome="dressed"] .rm-page-title {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  padding: 26px var(--gut) 20px;
+  font: 690 clamp(30px, 4vw, 40px)/1.05 var(--heading);
+  letter-spacing: -0.045em;
+}
+
+@media (max-width: 650px) {
+  [data-chrome="dressed"] .rm-page-title {
+    padding: 20px var(--gut) 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
