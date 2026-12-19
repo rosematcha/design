@@ -1,0 +1,83 @@
+.rm-chart-plot {
+  --chart-one: var(--accent);
+  --chart-two: var(--yellow);
+  --chart-band: rgb(0 0 0 / 52%);
+  position: relative;
+  height: clamp(241px, 32vw, 325px);
+  font-variant-numeric: tabular-nums;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+[data-palette="Primrose"] .rm-chart-plot {
+  --chart-two: var(--pink);
+}
+
+[data-light] .rm-chart-plot {
+  --chart-band: rgb(0 0 0 / 13%);
+}
+
+[data-contrast] .rm-chart-plot {
+  --chart-one: var(--ink);
+  --chart-two: var(--ink);
+}
+
+.rm-chart-plot > svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+.rm-chart-plot text {
+  font: 450 14px var(--copy);
+  fill: var(--muted);
+}
+
+.rm-chart-plot .rm-chart-active {
+  fill: var(--ink);
+  font-weight: 700;
+}
+
+.rm-chart-band {
+  fill: var(--chart-band);
+}
+
+[data-contrast] .rm-chart-band {
+  fill: transparent;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.rm-chart-hit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  cursor: crosshair;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+/* Freehand dot shape, shown on selection by default and scaled up when current. */
+.rm-chart-point {
+  position: absolute;
+  pointer-events: none;
+  width: 13px;
+  height: 12px;
+  border-radius: 63% 43% 60% 48%;
+  transform: translate(-50%, -50%) rotate(-22deg) scale(0.73);
+}
+
+.rm-chart-point-current {
+  transform: translate(-50%, -50%) rotate(-22deg);
+}
+
+@media (max-width: 540px) {
+  .rm-chart-plot text {
+    font-size: 13px;
+  }
+}
