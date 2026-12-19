@@ -1,0 +1,79 @@
+.rm-fold {
+  border-top: 1px solid var(--line);
+}
+
+.rm-fold > button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  text-align: left;
+  font: 560 16px/1.2 var(--copy);
+  letter-spacing: 0;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+[data-chrome="dressed"] .rm-fold > button {
+  min-height: 52px;
+  font: 620 20px/1.15 var(--heading);
+  letter-spacing: -0.03em;
+}
+
+.rm-fold > button svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  color: var(--accent);
+  transition: transform 145ms ease-out;
+}
+
+.rm-fold > button[aria-expanded="false"] svg {
+  transform: rotate(-90deg);
+}
+
+.rm-fold > button:hover {
+  color: var(--accent);
+}
+
+.rm-fold > button small {
+  margin-left: auto;
+  font: 450 15px var(--copy);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.rm-fold-body {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 150ms cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+.rm-fold-body > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.rm-fold > [aria-expanded="false"] + .rm-fold-body {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 120ms ease-in, visibility 0s 120ms;
+}
+
+@media (max-width: 650px) {
+  [data-chrome="dressed"] .rm-fold > button {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-fold > button svg,
+  .rm-fold-body,
+  .rm-fold > [aria-expanded="false"] + .rm-fold-body {
+    transition: none;
+  }
+}

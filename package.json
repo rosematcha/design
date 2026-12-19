@@ -30,6 +30,23 @@
     },
     "./checkbox.css": "./dist/checkbox.css",
     "./radio.css": "./dist/radio.css",
+    "./tabs.css": "./dist/tabs.css",
+    "./tabs": {
+      "types": "./dist/tabs.d.ts",
+      "import": "./dist/tabs.js"
+    },
+    "./fold.css": "./dist/fold.css",
+    "./fold": {
+      "types": "./dist/fold.d.ts",
+      "import": "./dist/fold.js"
+    },
+    "./table.css": "./dist/table.css",
+    "./table": {
+      "types": "./dist/table.d.ts",
+      "import": "./dist/table.js"
+    },
+    "./warning.css": "./dist/warning.css",
+    "./empty.css": "./dist/empty.css",
     "./icons": {
       "types": "./dist/icons.d.ts",
       "import": "./dist/icons.js"

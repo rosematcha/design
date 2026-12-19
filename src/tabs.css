@@ -1,0 +1,68 @@
+.rm-tabs {
+  display: flex;
+  gap: 10px;
+  margin-left: -8px;
+}
+
+.rm-tabs [role="tab"] {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  color: var(--muted);
+  height: 42px;
+  padding: 0 8px;
+  font: 500 16px var(--copy);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.rm-tabs [role="tab"]:hover,
+.rm-tabs [role="tab"][aria-selected="true"] {
+  color: var(--ink);
+}
+
+.rm-tabs [role="tab"] > span {
+  position: relative;
+  display: inline-grid;
+  align-items: center;
+  height: 100%;
+}
+
+.rm-tabs [role="tab"] svg.rm-tab-line {
+  position: absolute;
+  left: -8px;
+  bottom: 0;
+  width: auto;
+  height: 16px;
+  overflow: visible;
+  color: var(--accent);
+  pointer-events: none;
+  transform-origin: 8px 50%;
+  animation: rm-draw var(--duration) ease-out;
+}
+
+@keyframes rm-draw {
+  from {
+    scale: 0.4 1;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 650px) {
+  .rm-tabs {
+    width: calc(100% + 8px);
+    gap: 8px;
+    box-shadow: inset 8px 0 var(--paper), inset 0 -1px var(--line);
+  }
+
+  .rm-tabs [role="tab"] {
+    height: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-tabs [role="tab"] svg.rm-tab-line {
+    animation: none;
+  }
+}
