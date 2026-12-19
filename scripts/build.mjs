@@ -12,7 +12,33 @@ import { dirname, extname, join, relative, resolve } from 'node:path';
 const ROOT = resolve(import.meta.dirname, '..');
 const SRC = join(ROOT, 'src');
 const DIST = join(ROOT, 'dist');
+const DEMO_SRC = join(ROOT, 'demo');
+const DEMO_DIST = join(DEMO_SRC, 'dist');
 const ASSET_EXTENSIONS = new Set(['.css', '.svg', '.woff2']);
+
+// Selective asset list for the static film demo (no unused components or fonts).
+const DEMO_ASSETS = [
+  'tokens.css',
+  'base.css',
+  'button.css',
+  'button.js',
+  'field.css',
+  'field.js',
+  'menu.css',
+  'menu.js',
+  'checkbox.css',
+  'tabs.css',
+  'tabs.js',
+  'fold.css',
+  'fold.js',
+  'table.css',
+  'warning.css',
+  'empty.css',
+  'icons.js',
+  'fonts/personal.css',
+  'fonts/bricolage-grotesque.woff2',
+  'fonts/outfit.woff2',
+];
 
 function walk(dir) {
   if (!existsSync(dir)) return [];
@@ -37,18 +63,33 @@ function copyAssets(files) {
   }
 }
 
-function compileTypeScript(files) {
-  const hasTs = files.some((file) => file.endsWith('.ts'));
-  if (!hasTs) return;
+function runTsc(configFile) {
   const tsc = join(ROOT, 'node_modules', '.bin', 'tsc');
-  execFileSync(tsc, ['-p', 'tsconfig.build.json'], {
+  execFileSync(tsc, ['-p', configFile], {
     cwd: ROOT,
     stdio: 'inherit',
   });
 }
 
+function buildDemo() {
+  if (!existsSync(join(DEMO_SRC, 'index.html'))) return;
+  rmSync(DEMO_DIST, { recursive: true, force: true });
+  mkdirSync(DEMO_DIST, { recursive: true });
+  runTsc('tsconfig.demo.json');
+  copyFileSync(join(DEMO_SRC, 'index.html'), join(DEMO_DIST, 'index.html'));
+  copyFileSync(join(DEMO_SRC, 'page.css'), join(DEMO_DIST, 'page.css'));
+  for (const asset of DEMO_ASSETS) {
+    const target = join(DEMO_DIST, 'assets', asset);
+    mkdirSync(dirname(target), { recursive: true });
+    copyFileSync(join(DIST, asset), target);
+  }
+}
+
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });
 const sourceFiles = walk(SRC);
-compileTypeScript(sourceFiles);
+if (sourceFiles.some((file) => file.endsWith('.ts'))) {
+  runTsc('tsconfig.build.json');
+}
 copyAssets(sourceFiles);
+buildDemo();

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Film listings</title>
+  <link rel="stylesheet" href="./assets/tokens.css">
+  <link rel="stylesheet" href="./assets/fonts/personal.css">
+  <link rel="stylesheet" href="./assets/base.css">
+  <link rel="stylesheet" href="./assets/button.css">
+  <link rel="stylesheet" href="./assets/field.css">
+  <link rel="stylesheet" href="./assets/menu.css">
+  <link rel="stylesheet" href="./assets/checkbox.css">
+  <link rel="stylesheet" href="./assets/tabs.css">
+  <link rel="stylesheet" href="./assets/fold.css">
+  <link rel="stylesheet" href="./assets/table.css">
+  <link rel="stylesheet" href="./assets/warning.css">
+  <link rel="stylesheet" href="./assets/empty.css">
+  <link rel="stylesheet" href="./page.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "@rosematcha/design/button": "./assets/button.js",
+      "@rosematcha/design/field": "./assets/field.js",
+      "@rosematcha/design/fold": "./assets/fold.js",
+      "@rosematcha/design/icons": "./assets/icons.js",
+      "@rosematcha/design/menu": "./assets/menu.js",
+      "@rosematcha/design/tabs": "./assets/tabs.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <h1 class="rm-page-title">Film listings</h1>
+  <form class="rm-toolbar" onsubmit="return false">
+    <div class="rm-field rm-dates" id="dates"></div>
+    <div class="rm-field rm-stepper" id="stepper" role="group" aria-label="Distance"></div>
+    <label class="rm-field rm-place" id="place"></label>
+    <i class="rm-toolbar-break"></i>
+    <div class="rm-menu" data-menu="chains"></div>
+    <div class="rm-menu" data-menu="tables"></div>
+    <div class="rm-menu" data-menu="more"></div>
+  </form>
+  <div class="strip">
+    <div class="rm-tabs" id="tabs" role="tablist" aria-label="View"></div>
+    <label class="rm-select rm-select-bare" id="sort"></label>
+    <button class="rm-button" id="copy" type="button"></button>
+  </div>
+  <p class="status" role="status"></p>
+  <main id="list" role="tabpanel" aria-label="Listings"></main>
+  <footer>Maintained by <a href="https://rosematcha.com">Reese Lundquist.</a></footer>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
