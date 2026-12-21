@@ -16,9 +16,14 @@
 
 .rm-table th,
 .rm-table td {
-  padding: 0 12px;
+  padding: 9px 12px;
   text-align: right;
   border-bottom: 0;
+}
+
+.rm-table th:has(> button),
+.rm-table td:has(> button) {
+  padding-block: 0;
 }
 
 .rm-table th {
@@ -65,11 +70,12 @@
 }
 
 .rm-table th svg {
-  display: none;
+  display: block;
   width: 14px;
   height: 14px;
   flex: none;
-  transition: transform var(--duration);
+  opacity: 0.35;
+  transition: transform var(--duration), opacity var(--duration);
 }
 
 .rm-table th[aria-sort] {
@@ -77,15 +83,52 @@
 }
 
 .rm-table th[aria-sort] svg {
-  display: block;
+  opacity: 1;
+}
+
+.rm-table .rm-best {
+  color: var(--yellow);
+  font-weight: 640;
 }
 
 .rm-table th[aria-sort="ascending"] svg {
   transform: rotate(180deg);
 }
 
-.rm-table tbody:nth-child(odd) {
+.rm-table tbody:nth-child(odd),
+.rm-table.rm-table-simple tbody tr:nth-child(odd) {
   background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+.rm-table tbody tr.rm-row-selected {
+  background: var(--wash);
+}
+
+.rm-table.rm-table-sticky {
+  min-width: var(--rm-table-min-w, 640px);
+}
+
+.rm-table.rm-table-sticky th:first-child,
+.rm-table.rm-table-sticky td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--rm-table-bg, var(--paper));
+}
+
+.rm-table.rm-table-sticky.rm-table-simple tbody tr:nth-child(odd) td:first-child,
+.rm-table.rm-table-sticky tbody:nth-child(odd) td:first-child {
+  background: color-mix(in srgb, var(--ink) 4%, var(--rm-table-bg, var(--paper)));
+}
+
+.rm-table.rm-table-sticky tbody tr.rm-row-selected td:first-child,
+.rm-table.rm-table-sticky tbody tr:has(button[aria-expanded="true"]) td:first-child {
+  background: var(--wash);
+}
+
+.rm-table.rm-table-sticky th:first-child {
+  z-index: 3;
+  background: var(--layer);
 }
 
 .rm-table td button {
@@ -234,7 +277,7 @@
 @media (max-width: 650px) {
   .rm-table th,
   .rm-table td {
-    padding: 0 6px;
+    padding-inline: 6px;
   }
 
   .rm-table td button {

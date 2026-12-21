@@ -15,31 +15,11 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
-  font: 450 16px/1.4 var(--copy);
+  font: 450 var(--text-base)/1.4 var(--copy);
   font-variant-numeric: tabular-nums;
   position: relative;
   isolation: isolate;
-  background:
-    radial-gradient(
-      ellipse 75% 400px at 78% 0,
-      color-mix(in srgb, var(--light) 38%, transparent),
-      transparent
-    ) no-repeat,
-    var(--paper);
-}
-
-body::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.055;
-  pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='155' height='155'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='3'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h155v155H0z'/%3E%3C/svg%3E");
-}
-
-[data-contrast] body::before {
-  display: none;
+  background: var(--paper);
 }
 
 :focus-visible {
@@ -58,7 +38,8 @@ body::before {
 
 button,
 input,
-select {
+select,
+textarea {
   font: 500 15px var(--copy);
   color: var(--ink);
 }
@@ -74,7 +55,61 @@ a {
   color: inherit;
 }
 
-/* Plain page chrome hides the page title visually; Dressed exposes it. */
+/* Typography helpers */
+.rm-h1 {
+  margin: 0;
+  font: 700 var(--text-2xl)/1.05 var(--heading);
+  letter-spacing: -0.04em;
+}
+
+.rm-h2 {
+  margin: 0;
+  font: 660 var(--text-xl)/1.12 var(--heading);
+  letter-spacing: -0.03em;
+}
+
+.rm-h3 {
+  margin: 0;
+  font: 620 var(--text-lg)/1.2 var(--heading);
+  letter-spacing: -0.02em;
+}
+
+.rm-meta {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* Elevated surface card */
+.rm-card {
+  --rm-table-bg: var(--layer);
+  background: var(--layer);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+/* Semantic status mark (Arc icon + semantic text, no pill boxes) */
+.rm-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  font-weight: 560;
+  white-space: nowrap;
+}
+
+.rm-status svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.rm-status-ok { color: var(--status-ok); }
+.rm-status-warn { color: var(--status-warn); }
+.rm-status-error { color: var(--status-error); }
+.rm-status-offline { color: var(--status-offline); }
+
+/* Legacy page-title class: hidden in plain chrome, exposed in dressed chrome.
+   Prefer .rm-header + .rm-h1 for cohesive headers. */
 .rm-page-title {
   position: absolute;
   width: 1px;

@@ -1,0 +1,251 @@
+/* App shell: centered container, cohesive header, 2-level nav (top bar + subordinate rail),
+   paired split, fixed inspector dock, and undo bar. Breakpoint unified at 650px. */
+
+.rm-wrap {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding-inline: var(--pad);
+}
+
+.rm-wrap-narrow {
+  max-width: var(--max-w-narrow);
+  margin: 0 auto;
+  padding-inline: var(--pad);
+}
+
+/* Cohesive sticky top header with distinct surface contrast */
+.rm-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: var(--header);
+  border-bottom: 1px solid var(--line);
+}
+
+.rm-header-in {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: var(--space-3) var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  flex-wrap: wrap;
+}
+
+.rm-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* Top-level navigation links inside .rm-header */
+.rm-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+  padding: 3px;
+  margin: -3px;
+}
+
+.rm-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.rm-nav a,
+.rm-nav button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-weight: 560;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--duration), background-color var(--duration);
+}
+
+@media (hover: hover) {
+  .rm-nav a:hover,
+  .rm-nav button:hover {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
+}
+
+.rm-nav [aria-current="page"] {
+  color: var(--ink);
+  font-weight: 640;
+}
+
+.rm-nav [aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* Two-level desktop shell: subordinate left rail + main canvas */
+.rm-shell {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: var(--space-4) var(--pad) var(--space-6);
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.rm-rail {
+  position: sticky;
+  top: calc(var(--rm-header-h, 64px) + 12px);
+  display: grid;
+  gap: 2px;
+}
+
+.rm-rail a,
+.rm-rail button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  text-align: left;
+  text-decoration: none;
+  font-weight: 520;
+  white-space: nowrap;
+  transition: background-color var(--duration), color var(--duration);
+}
+
+@media (hover: hover) {
+  .rm-rail a:hover,
+  .rm-rail button:hover {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+}
+
+.rm-rail [aria-current="true"],
+.rm-rail [aria-current="page"] {
+  color: var(--ink);
+  background: var(--layer);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-weight: 620;
+}
+
+/* Paired editor + live preview split */
+.rm-paired {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+/* Fixed bottom inspector dock */
+.rm-inspector {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-dock);
+  margin: 0 auto;
+  width: min(var(--max-w-narrow), calc(100% - 32px));
+  background: var(--layer);
+  border: 1px solid var(--edge);
+  border-bottom: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow: 0 -10px 28px #0006;
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+  transform: translateY(calc(100% + 24px));
+  visibility: hidden;
+  transition: transform var(--duration) ease-out, visibility 0s var(--duration);
+}
+
+.rm-inspector[data-open="true"] {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--duration) ease-out;
+}
+
+/* Add to the list container when .rm-inspector is open so final rows stay reachable */
+.rm-has-dock {
+  padding-bottom: calc(var(--rm-dock-h, 148px) + var(--space-5));
+}
+
+/* Inline / sticky Undo bar */
+.rm-undo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 9px 12px;
+  background: var(--layer);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+}
+
+.rm-undo-bar[hidden] {
+  display: none;
+}
+
+@media (max-width: 650px) {
+  .rm-header-in {
+    padding-block: 10px;
+    gap: 8px 12px;
+  }
+
+  .rm-nav a,
+  .rm-nav button {
+    height: 40px;
+  }
+
+  .rm-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+  }
+
+  /* Subordinate rail collapses to a horizontal scrollable sub-strip on phones */
+  .rm-rail {
+    position: static;
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 3px 3px 6px;
+    margin: -3px;
+    scrollbar-width: none;
+  }
+
+  .rm-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rm-rail a,
+  .rm-rail button {
+    flex: none;
+    width: auto;
+    min-height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--edge);
+  }
+
+  .rm-paired {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}

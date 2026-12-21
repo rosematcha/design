@@ -1,0 +1,147 @@
+/* Bounded inline form kit: labels, inputs, textareas, zero-shift error slots, and flush sticky Save/Revert bar. */
+
+.rm-form {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--pad);
+  background: var(--layer);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.rm-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-4);
+}
+
+.rm-form-wide {
+  grid-column: 1 / -1;
+}
+
+.rm-form-field {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.rm-field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.rm-field-label {
+  font: 600 var(--text-sm)/1.2 var(--copy);
+  color: var(--muted);
+}
+
+.rm-input,
+.rm-textarea,
+.rm-number {
+  width: 100%;
+  min-width: 0;
+  padding: 0 11px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: 450 15.5px var(--copy);
+  transition: border-color var(--duration), box-shadow var(--duration);
+}
+
+.rm-input,
+.rm-number {
+  height: 40px;
+}
+
+.rm-number {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.rm-number::-webkit-inner-spin-button {
+  appearance: none;
+}
+
+.rm-textarea {
+  min-height: 72px;
+  padding: 9px 11px;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+.rm-input:focus-visible,
+.rm-textarea:focus-visible,
+.rm-number:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.rm-input[aria-invalid="true"],
+.rm-textarea[aria-invalid="true"],
+.rm-number[aria-invalid="true"] {
+  border-color: var(--status-error);
+  box-shadow: 0 0 0 1px var(--status-error);
+}
+
+/* Reserved 20px error slot under each field for 0px layout shift */
+.rm-error-slot {
+  min-height: 20px;
+  font-size: var(--text-xs);
+  line-height: 20px;
+  color: var(--status-error);
+}
+
+.rm-slider-pair {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.rm-slider-pair .rm-number {
+  width: 76px;
+  flex: none;
+}
+
+/* Flush sticky Save / Revert bar inside .rm-form */
+.rm-save-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: var(--space-1) calc(var(--pad) * -1) calc(var(--space-4) * -1);
+  padding: 10px var(--pad) calc(10px + env(safe-area-inset-bottom));
+  background: var(--header);
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.rm-save-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+@media (max-width: 650px) {
+  .rm-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rm-input,
+  .rm-number {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .rm-textarea {
+    font-size: 16px;
+  }
+}

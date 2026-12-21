@@ -1,0 +1,65 @@
+/* Motion primitives: Lift (entering filtered items), Nudge (Personal numerals), Odometer (Professional numerals). */
+
+.rm-lift {
+  animation: rm-lift 160ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@keyframes rm-lift {
+  from {
+    transform: translateY(6px);
+  }
+}
+
+.rm-nudge-up {
+  display: inline-block;
+  animation: rm-nudge-up 190ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.rm-nudge-down {
+  display: inline-block;
+  animation: rm-nudge-down 150ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@keyframes rm-nudge-up {
+  32% {
+    transform: translateY(-4px) scale(1.035);
+  }
+}
+
+@keyframes rm-nudge-down {
+  35% {
+    transform: translateY(3px) scale(0.985);
+  }
+}
+
+.rm-odometer {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+}
+
+.rm-odometer-slot {
+  position: relative;
+  width: 1ch;
+  height: 1.1em;
+  line-height: 1.1em;
+  overflow: clip;
+}
+
+.rm-odometer-slot.rm-odometer-gone {
+  display: none;
+}
+
+.rm-odometer-cell {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-lift,
+  .rm-nudge-up,
+  .rm-nudge-down {
+    animation: none;
+  }
+}

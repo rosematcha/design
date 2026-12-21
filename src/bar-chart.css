@@ -62,7 +62,7 @@
   padding: 0;
 }
 
-@media (max-width: 540px) {
+@media (max-width: 650px) {
   .rm-chart-plot text {
     font-size: 13px;
   }

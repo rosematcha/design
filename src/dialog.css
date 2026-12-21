@@ -4,13 +4,39 @@ html:has(dialog.rm-dialog[open]) {
 
 dialog.rm-dialog {
   padding: 0;
-  background: var(--paper);
+  background: var(--layer);
   color: var(--ink);
-  font: 440 17px/1.45 var(--copy);
-  width: min(416px, calc(100vw - 40px));
-  border: 1px solid color-mix(in srgb, var(--ink) 19%, transparent);
-  border-radius: 4px;
+  font: 440 16px/1.45 var(--copy);
+  width: min(var(--rm-dialog-width, 440px), calc(100vw - 32px));
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
   box-shadow: 0 20px 60px #0006;
+}
+
+.rm-dialog-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+}
+
+.rm-dialog-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (hover: hover) {
+  .rm-dialog-close:hover {
+    color: var(--ink);
+    border-color: var(--edge);
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
 }
 
 dialog.rm-dialog::backdrop {
@@ -23,13 +49,14 @@ dialog.rm-dialog p {
 }
 
 dialog.rm-dialog h2 {
-  font: 680 29px/1.12 var(--heading);
+  font: 680 var(--text-xl)/1.12 var(--heading);
   letter-spacing: -0.04em;
+  padding-right: 36px;
 }
 
 .rm-dialog-body {
   display: grid;
-  padding: 26px;
+  padding: 24px;
   gap: 14px;
 }
 
@@ -44,15 +71,84 @@ dialog.rm-dialog h2 {
   box-shadow: none;
 }
 
-dialog.rm-dialog input {
+/* Low-key split inspection modal ("Binder Sleeve" pattern: framed well + 2x2 spec grid + pinned footer) */
+.rm-dialog-split {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.92fr) minmax(0, 1.08fr);
+  min-height: 0;
+}
+
+.rm-dialog-well {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: color-mix(in srgb, var(--paper) 82%, #000);
+  border-right: 1px solid var(--line);
+}
+
+.rm-dialog-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.rm-dialog-specs > div {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+
+.rm-dialog-specs > div:nth-child(even) {
+  padding-left: 12px;
+  padding-right: 0;
+  border-left: 1px solid var(--line);
+}
+
+.rm-dialog-specs dt {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.rm-dialog-specs dd {
+  margin: 0;
+  font-weight: 580;
+  overflow-wrap: anywhere;
+}
+
+.rm-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  background: var(--header);
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 650px) {
+  .rm-dialog-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rm-dialog-well {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 18px;
+  }
+}
+
+/* Zero-specificity fallback for plain text inputs in dialogs; never overrides .rm-input/.rm-switch/.rm-number */
+:where(dialog.rm-dialog input:not([type="checkbox"], [type="radio"], [type="range"])) {
   box-sizing: border-box;
   min-width: 0;
   width: 100%;
   background: var(--paper);
   font: inherit;
   color: inherit;
-  border: 1px solid currentColor;
-  border-radius: 4px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-sm);
   padding: 8px 10px;
 }
 

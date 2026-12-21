@@ -6,9 +6,9 @@ import { ICON_PATHS, icon, type IconName } from '../src/icons.js';
 const ROOT = resolve(import.meta.dirname, '..');
 
 describe('Arc icons', () => {
-  it('contains all 48 deduplicated Arc icons', () => {
+  it('contains all 53 deduplicated Arc icons', () => {
     const names = Object.keys(ICON_PATHS);
-    expect(names).toHaveLength(48);
+    expect(names).toHaveLength(53);
     expect(names).toContain('check');
     expect(names).toContain('sort');
     expect(names).toContain('calendar');

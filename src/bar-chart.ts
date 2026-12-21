@@ -29,7 +29,16 @@ export interface BarChartHandle {
   destroy: () => void;
 }
 
-const DEFAULT_COLORS = ['var(--chart-one)', 'var(--chart-two)'] as const;
+const DEFAULT_COLORS = [
+  'var(--series-1)',
+  'var(--series-2)',
+  'var(--series-3)',
+  'var(--series-4)',
+  'var(--series-5)',
+  'var(--series-6)',
+  'var(--series-7)',
+  'var(--series-8)',
+] as const;
 let patternCounter = 0;
 
 function renderBarPath(left: number, top: number, base: number, width: number): string {
@@ -46,15 +55,16 @@ function renderBars(
     .map((series, index) => ({ series, index }))
     .filter((entry) => entry.series.visible !== false);
   if (visible.length === 0) return '';
-  const barWidth = Math.min(28, geom.step * 0.3);
-  const gap = 4;
+  const gap = visible.length > 4 ? 2 : 4;
+  const maxPerBar = (geom.step * 0.74 - gap * (visible.length - 1)) / visible.length;
+  const barWidth = Math.max(4, Math.min(28, maxPerBar));
   const totalWidth = visible.length * barWidth + (visible.length - 1) * gap;
   const base = geom.y(0);
   let out = '';
 
   visible.forEach(({ series, index }, slot) => {
-    const color = series.color ?? DEFAULT_COLORS[index % DEFAULT_COLORS.length] ?? 'var(--chart-one)';
-    const striped = series.striped ?? index % 2 === 1;
+    const color = series.color ?? DEFAULT_COLORS[index % DEFAULT_COLORS.length] ?? 'var(--series-1)';
+    const striped = series.striped === true;
     const fill = striped ? `url(#${patternId})` : color;
     series.values.forEach((value, col) => {
       const left = geom.x(col) - totalWidth / 2 + slot * (barWidth + gap);
@@ -69,9 +79,10 @@ function syncHits(
   plot: HTMLElement,
   geom: ChartGeometry,
   labels: readonly string[],
-  selected: number,
+  getSelected: () => number,
   onSelect: (index: number) => void,
 ): void {
+  const selected = getSelected();
   let hits = Array.from(plot.querySelectorAll<HTMLButtonElement>('.rm-chart-hit'));
   if (hits.length !== labels.length) {
     for (const hit of hits) hit.remove();
@@ -81,7 +92,7 @@ function syncHits(
       btn.className = 'rm-chart-hit';
       btn.setAttribute('aria-label', label);
       btn.addEventListener('click', (event) => {
-        if (event.detail === 0) onSelect(selected === index ? -1 : index);
+        if (event.detail === 0) onSelect(getSelected() === index ? -1 : index);
       });
       plot.append(btn);
       return btn;
@@ -92,6 +103,15 @@ function syncHits(
     btn.style.width = `${String(geom.step)}px`;
     btn.setAttribute('aria-pressed', String(index === selected));
   });
+}
+
+function deriveMax(seriesList: readonly BarSeries[]): number {
+  let hi = 0;
+  for (const s of seriesList) {
+    if (s.visible === false) continue;
+    for (const v of s.values) if (v > hi) hi = v;
+  }
+  return hi > 0 ? hi : 100;
 }
 
 export function bindBarChart(
@@ -116,7 +136,7 @@ export function bindBarChart(
     const width = plot.clientWidth;
     const height = plot.clientHeight;
     if (!width || !height) return;
-    const maxValue = config.maxValue ?? 100;
+    const maxValue = config.maxValue ?? deriveMax(config.series);
     const geom = createChartGeometry(width, height, config.labels.length, maxValue);
     let markup = `<defs><pattern id="${patternId}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="3.5" height="6" fill="var(--chart-two)"/></pattern></defs>`;
     // Ribbon band sits behind the grid lines.
@@ -126,7 +146,7 @@ export function bindBarChart(
     markup += renderGridAndLabels(geom, config.labels, selected, maxValue);
     markup += renderBars(geom, config.series, patternId);
     svg.innerHTML = markup;
-    syncHits(plot, geom, config.labels, selected, select);
+    syncHits(plot, geom, config.labels, () => selected, select);
   };
 
   const select = (index: number): void => {

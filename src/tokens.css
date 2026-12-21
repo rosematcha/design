@@ -3,19 +3,68 @@
   --heading: "Bricolage Grotesque", sans-serif;
   --copy: "Outfit", sans-serif;
   --duration: 120ms;
+
+  /* Core palette accents */
   --pink: #ffafbd;
   --green: #a7dfae;
   --yellow: #ffee71;
+  --accent: var(--pink);
+
+  /* Surfaces (override inside :root:not([data-light]) per app so [data-light] stays intact) */
   --paper: #2b1b20;
   --ink: #fff4f6;
-  --light: #b95367;
-  --accent: var(--pink);
+  --light: transparent;
   --line: color-mix(in srgb, var(--ink) 17%, transparent);
   --muted: color-mix(in srgb, var(--ink) 76%, var(--paper));
   --edge: color-mix(in srgb, var(--ink) 46%, var(--paper));
   --layer: color-mix(in srgb, var(--paper) 92%, var(--ink));
+  --header: color-mix(in srgb, var(--paper) 86%, var(--ink));
   --wash: color-mix(in srgb, var(--accent) 12%, var(--paper));
+
+  /* Semantic statuses (all >= 4.5:1 against --paper and --layer) */
+  --status-ok: #9ad9a4;
+  --status-warn: #f5c969;
+  --status-error: #ff8f85;
+  --status-offline: #a5b0ba;
+
+  /* Rosematcha 8-color categorical series palette (dark mode) */
+  --series-1: #ff9fb4; /* Rose */
+  --series-2: #ffb884; /* Apricot */
+  --series-3: #f5dc78; /* Butter */
+  --series-4: #9ad9a4; /* Matcha */
+  --series-5: #74cfc6; /* Teal */
+  --series-6: #8ab8f0; /* Sky */
+  --series-7: #c4a4f5; /* Lavender */
+  --series-8: #e889b5; /* Berry */
+
+  /* Typography scale */
+  --text-xs: 13px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 26px;
+  --text-2xl: clamp(28px, 4vw, 36px);
+
+  /* Spacing, layout, radius, elevation, z-index */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 36px;
+  --radius-sm: 4px;
+  --radius: 5px;
+  --radius-lg: 6px;
+  --max-w: 1040px;
+  --max-w-narrow: 680px;
+  /* Safe side padding for max-width containers. Do NOT use --gut inside max-width. */
+  --pad: clamp(16px, 4vw, 24px);
+  /* Full-bleed viewport gutter for 100%-wide bands only. */
   --gut: max(clamp(16px, 4vw, 44px), calc(50vw - 520px));
+  --shadow-float: 0 12px 28px #0006;
+  --z-sticky: 5;
+  --z-dropdown: 20;
+  --z-dock: 30;
 }
 
 :root[data-project="professional"] {
@@ -26,25 +75,45 @@
 :root[data-palette="Clover"] {
   --paper: #15251c;
   --ink: #f3fff4;
-  --light: #418960;
   --accent: var(--green);
 }
 
 :root[data-palette="Primrose"] {
   --paper: #222115;
   --ink: #fffcef;
-  --light: #978f30;
   --accent: var(--yellow);
 }
 
 :root[data-light] {
   color-scheme: light;
-  --paper: #fff;
-  --ink: #191419;
+  --paper: #f2f3ef;
+  --layer: #ffffff;
+  --header: #e7e9e3;
+  --ink: #1a211d;
+  --muted: #4b544f;
+  --edge: #7e8680;
+  --line: #d4d8d2;
+  --shadow-float: 0 10px 24px #0002;
   --light: transparent;
-  --pink: #922346;
-  --green: #16592d;
-  --yellow: #605400;
+  --pink: #b83256;
+  --green: #216e3a;
+  --yellow: #8a6800;
+
+  /* Semantic statuses (light mode, >= 4.5:1 on --paper and --layer) */
+  --status-ok: #1f6b38;
+  --status-warn: #8c5a00;
+  --status-error: #bf2c2c;
+  --status-offline: #535e66;
+
+  /* Rosematcha 8-color categorical series palette (light mode, >= 4.9:1 on --layer) */
+  --series-1: #b83256; /* Rose */
+  --series-2: #b35212; /* Apricot */
+  --series-3: #8a6800; /* Butter */
+  --series-4: #216e3a; /* Matcha */
+  --series-5: #0e6c6e; /* Teal */
+  --series-6: #1d5ba6; /* Sky */
+  --series-7: #663ea8; /* Lavender */
+  --series-8: #96296b; /* Berry */
 }
 
 :root[data-contrast] {
@@ -55,6 +124,7 @@
   --edge: var(--ink);
   --line: var(--ink);
   --layer: var(--paper);
+  --header: var(--paper);
 }
 
 @media (prefers-reduced-motion: reduce) {

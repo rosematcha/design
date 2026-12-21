@@ -6,7 +6,8 @@
     "*.css"
   ],
   "files": [
-    "dist"
+    "dist",
+    "DESIGN.md"
   ],
   "exports": {
     "./tokens.css": "./dist/tokens.css",
@@ -69,6 +70,22 @@
       "types": "./dist/bar-chart.d.ts",
       "import": "./dist/bar-chart.js"
     },
+    "./motion.css": "./dist/motion.css",
+    "./motion": {
+      "types": "./dist/motion.d.ts",
+      "import": "./dist/motion.js"
+    },
+    "./search.css": "./dist/search.css",
+    "./search": {
+      "types": "./dist/search.d.ts",
+      "import": "./dist/search.js"
+    },
+    "./shell.css": "./dist/shell.css",
+    "./form.css": "./dist/form.css",
+    "./form": {
+      "types": "./dist/form.d.ts",
+      "import": "./dist/form.js"
+    },
     "./icons": {
       "types": "./dist/icons.d.ts",
       "import": "./dist/icons.js"
@@ -120,9 +137,15 @@
     "./icons/link.svg": "./dist/icons/link.svg",
     "./icons/mail.svg": "./dist/icons/mail.svg",
     "./icons/star.svg": "./dist/icons/star.svg",
-    "./icons/play.svg": "./dist/icons/play.svg"
+    "./icons/play.svg": "./dist/icons/play.svg",
+    "./icons/sun.svg": "./dist/icons/sun.svg",
+    "./icons/grip.svg": "./dist/icons/grip.svg",
+    "./icons/undo.svg": "./dist/icons/undo.svg",
+    "./icons/error.svg": "./dist/icons/error.svg",
+    "./icons/offline.svg": "./dist/icons/offline.svg"
   },
   "scripts": {
+    "prepare": "npm run build",
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
