@@ -84,3 +84,11 @@
     transform: none;
   }
 }
+
+/* Keep the foreground and selected surface together, including on hover. */
+.rm-button[aria-pressed="true"],
+.rm-button[aria-pressed="true"]:enabled:hover {
+  color: var(--paper);
+  background: var(--ink);
+  filter: none;
+}

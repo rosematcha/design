@@ -110,3 +110,22 @@ a {
     transition: none !important;
   }
 }
+
+/* Conditional controls keep their footprint while inactive. */
+.rm-slot[inert] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.rm-preview {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--preview-ratio, 1);
+}
+
+.rm-preview > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
