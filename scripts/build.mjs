@@ -14,7 +14,7 @@ const SRC = join(ROOT, 'src');
 const DIST = join(ROOT, 'dist');
 const DEMO_SRC = join(ROOT, 'demo');
 const DEMO_DIST = join(DEMO_SRC, 'dist');
-const ASSET_EXTENSIONS = new Set(['.css', '.svg', '.woff2']);
+const ASSET_EXTENSIONS = new Set(['.css', '.svg', '.woff2', '.txt']);
 
 // Selective asset list for the static film demo (no unused components or fonts).
 const DEMO_ASSETS = [
@@ -38,6 +38,8 @@ const DEMO_ASSETS = [
   'fonts/personal.css',
   'fonts/bricolage-grotesque.woff2',
   'fonts/outfit.woff2',
+  'fonts/bricolagegrotesque-OFL.txt',
+  'fonts/outfit-OFL.txt',
 ];
 
 function walk(dir) {
