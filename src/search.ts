@@ -12,6 +12,8 @@ export interface TieredSearchOptions {
   clearButton?: HTMLButtonElement | null;
   items: TieredSearchItem[];
   groupOrder?: string[];
+  /** Most rows rendered per group. Typing more narrows the rest. */
+  limit?: number;
   onSelect: (item: TieredSearchItem) => void;
 }
 
@@ -88,6 +90,7 @@ function highlight(text: string, q: string): string {
  */
 export function createTieredSearch(options: TieredSearchOptions): TieredSearchController {
   const { input, dropdown, groupOrder, onSelect } = options;
+  const limit = options.limit ?? 8;
   const clearBtn =
     options.clearButton ??
     input.parentElement?.querySelector<HTMLButtonElement>('.rm-search-clear') ??
@@ -150,6 +153,7 @@ export function createTieredSearch(options: TieredSearchOptions): TieredSearchCo
     dropdown.innerHTML = groups
       .map((g) => {
         const rows = g.items
+          .slice(0, limit)
           .map((item) => {
             flatIds.push(item.id);
             const sub = item.secondary
@@ -224,7 +228,6 @@ export function createTieredSearch(options: TieredSearchOptions): TieredSearchCo
     }
   };
   const onDropClick = (e: MouseEvent): void => {
-    pointerInDrop = false;
     const opt = (e.target as HTMLElement | null)?.closest<HTMLElement>('.rm-search-opt');
     const id = opt?.dataset['id'];
     if (id) pick(id);
@@ -244,16 +247,17 @@ export function createTieredSearch(options: TieredSearchOptions): TieredSearchCo
     input.focus();
   };
 
-  let pointerInDrop = false;
-  const onDropPointerDown = (): void => {
-    pointerInDrop = true;
+  // Keep focus in the input while the pointer works the list.
+  const onDropMouseDown = (e: MouseEvent): void => {
+    e.preventDefault();
+  };
+  const onDropPointerMove = (e: PointerEvent): void => {
+    const opt = (e.target as HTMLElement | null)?.closest<HTMLElement>('.rm-search-opt');
+    const index = opt ? flatIds.indexOf(opt.dataset['id'] ?? '') : -1;
+    if (index >= 0 && index !== activeIndex) setActive(index);
   };
   const onFocusOut = (e: FocusEvent): void => {
     const next = e.relatedTarget as Node | null;
-    if (pointerInDrop) {
-      pointerInDrop = false;
-      return;
-    }
     if (!dropdown.hidden && next !== input && (!next || !dropdown.contains(next))) {
       close();
     }
@@ -262,7 +266,8 @@ export function createTieredSearch(options: TieredSearchOptions): TieredSearchCo
   input.addEventListener('input', onInput);
   input.addEventListener('keydown', onKeyDown);
   input.addEventListener('focusout', onFocusOut);
-  dropdown.addEventListener('pointerdown', onDropPointerDown);
+  dropdown.addEventListener('mousedown', onDropMouseDown);
+  dropdown.addEventListener('pointermove', onDropPointerMove);
   dropdown.addEventListener('click', onDropClick);
   clearBtn?.addEventListener('click', onClearClick);
   document.addEventListener('pointerdown', onDocPointerDown);
@@ -279,7 +284,8 @@ export function createTieredSearch(options: TieredSearchOptions): TieredSearchCo
       input.removeEventListener('input', onInput);
       input.removeEventListener('keydown', onKeyDown);
       input.removeEventListener('focusout', onFocusOut);
-      dropdown.removeEventListener('pointerdown', onDropPointerDown);
+      dropdown.removeEventListener('mousedown', onDropMouseDown);
+      dropdown.removeEventListener('pointermove', onDropPointerMove);
       dropdown.removeEventListener('click', onDropClick);
       clearBtn?.removeEventListener('click', onClearClick);
       document.removeEventListener('pointerdown', onDocPointerDown);

@@ -50,6 +50,22 @@ describe('tiered search', () => {
     expect(mo[1]?.items[0]?.label).toBe('Momo Tan');
   });
 
+  it('renders at most the limit of rows per group', () => {
+    const input = document.createElement('input');
+    const dropdown = document.createElement('div');
+    document.body.append(input, dropdown);
+    const many = Array.from({ length: 50 }, (_, i) => ({
+      id: String(i),
+      group: i % 2 === 0 ? 'Even' : 'Odd',
+      label: `Apple ${String(i)}`,
+    }));
+    const search = createTieredSearch({ input, dropdown, items: many, limit: 3, onSelect: vi.fn() });
+    input.value = 'apple';
+    input.dispatchEvent(new Event('input'));
+    expect(dropdown.querySelectorAll('.rm-search-opt')).toHaveLength(6);
+    search.destroy();
+  });
+
   it('handles keyboard navigation, selection, and Escape', () => {
     const input = document.createElement('input');
     const dropdown = document.createElement('div');

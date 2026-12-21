@@ -17,8 +17,10 @@ function prefersReducedMotion(): boolean {
  */
 export function lift(el: HTMLElement): void {
   if (prefersReducedMotion()) return;
-  el.classList.remove('rm-lift');
-  el.getBoundingClientRect();
+  if (el.classList.contains('rm-lift')) {
+    el.classList.remove('rm-lift');
+    el.getBoundingClientRect();
+  }
   el.classList.add('rm-lift');
 }
 
