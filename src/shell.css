@@ -91,8 +91,10 @@
   left: 8px;
   right: 8px;
   bottom: 0;
-  height: 2px;
+  height: 4px;
   background: var(--accent);
+  /* Level swell, slightly thicker in the middle, matching the tab underline. */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 4' preserveAspectRatio='none'%3E%3Cpath d='M1 1.1Q50 0 99 1.1Q100 2 99 2.9Q50 4 1 2.9Q0 2 1 1.1Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
 /* Two-level desktop shell: subordinate left rail + main canvas */
@@ -247,5 +249,11 @@
   .rm-paired {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
+  }
+}
+
+@media (pointer: coarse) {
+  .rm-rail :is(a, button) {
+    min-height: 44px;
   }
 }

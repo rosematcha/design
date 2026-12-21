@@ -64,9 +64,11 @@
   justify-content: flex-start;
 }
 
-.rm-table th button:hover,
-.rm-table td button:hover {
-  color: var(--accent);
+@media (hover: hover) {
+  .rm-table th button:hover,
+  .rm-table td button:hover {
+    color: var(--accent);
+  }
 }
 
 .rm-table th svg {
@@ -205,10 +207,12 @@
   text-decoration: none;
 }
 
-.rm-row-title a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--accent);
+@media (hover: hover) {
+  .rm-row-title a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--accent);
+  }
 }
 
 .rm-row-notes {
@@ -229,10 +233,13 @@
   font-weight: 450;
   white-space: nowrap;
   border-radius: 3px;
+  transition: color var(--duration);
 }
 
-.rm-row-toggle:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .rm-row-toggle:hover {
+    color: var(--ink);
+  }
 }
 
 .rm-row-toggle svg {

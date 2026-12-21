@@ -27,6 +27,26 @@ body {
   outline-offset: 2px;
 }
 
+/* Every control gives under a press, like .rm-button. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(
+    .rm-menu > button,
+    .rm-menu-action,
+    .rm-menu-bulk button,
+    .rm-stepper button,
+    .rm-tabs [role="tab"],
+    .rm-fold > button,
+    .rm-row-toggle,
+    .rm-table th button,
+    .rm-nav :is(a, button),
+    .rm-rail :is(a, button),
+    .rm-dialog-close,
+    .rm-search-clear
+  ):active:not([aria-disabled="true"]) {
+    translate: 0 1px;
+  }
+}
+
 .rm-sr {
   position: absolute;
   width: 1px;
@@ -138,9 +158,9 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  :is([class^="rm-"], [class*=" rm-"]),
+  :is([class^="rm-"], [class*=" rm-"])::before,
+  :is([class^="rm-"], [class*=" rm-"])::after {
     animation: none !important;
     transition: none !important;
   }

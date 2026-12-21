@@ -190,7 +190,7 @@ function filmRowHtml(film: VisibleFilm): string {
   const open = state.expanded.has(id);
   const reach =
     plural(film.theaters.length, 'theater') +
-    (film.dates.length > 0 ? ` · ${plural(film.dates.length, 'day')}` : '');
+    (film.dates.length > 0 ? `, ${plural(film.dates.length, 'day')}` : '');
   return `<div class="rm-item${open ? ' rm-open' : ''}"><div class="rm-row"><div class="rm-row-title">${filmTitleHtml(film)}</div><div class="rm-row-notes">${film.notes}</div><button class="rm-row-toggle" type="button" data-id="${id}" aria-expanded="${String(open)}" aria-label="${reach}, ${film.title}"><span>${reach}</span>${icon('expand')}</button></div>${open ? detailHtml(film, reach) : ''}</div>`;
 }
 
@@ -238,7 +238,7 @@ function renderListBody(
 ): string {
   const now = films.filter((f) => f.section !== 'coming');
   if (films.length === 0) {
-    return `<div class="rm-empty">${icon('info')}<span>Nothing playing in that window within ${String(state.miles)} miles of ${escapeHtml(whereLabel())}.</span></div>`;
+    return `<div class="rm-empty"><span class="rm-empty-msg">${icon('info')}<span>Nothing playing in that window within ${String(state.miles)} miles of ${escapeHtml(whereLabel())}.</span></span></div>`;
   }
   if (state.view === 3) return `<pre>${escapeHtml(buildMarkdown(films))}</pre>`;
   if (state.view === 0) {
@@ -276,10 +276,10 @@ function renderListBody(
       if (!theater) return '';
       const rows = now.filter((f) => f.theaters.includes(theaterIndex));
       if (rows.length === 0) return '';
-      const heading = `${theater.name} · ${String(theater.miles)} mi`;
+      const heading = `${theater.name}, ${String(theater.miles)} mi`;
       const body = rows
         .map((film) =>
-          pairRowHtml(film, `${compactDates(film.dates)} · ${showtimes(film, theaterIndex)}`),
+          pairRowHtml(film, `${compactDates(film.dates)}, ${showtimes(film, theaterIndex)}`),
         )
         .join('');
       return foldHtml(`venue${String(theaterIndex)}`, heading, rows.length, body, true);
@@ -349,7 +349,7 @@ function renderStatus(now: readonly VisibleFilm[], near: readonly number[]): voi
   const seen = new Set(now.flatMap((film) => film.theaters));
   const prefix =
     now.length > 0
-      ? `${plural(now.length, 'movie')} · ${plural(seen.size, 'theater')} · `
+      ? `${plural(now.length, 'movie')}, ${plural(seen.size, 'theater')}. `
       : '';
   const warn =
     state.chains.has('Orpheum') &&

@@ -56,6 +56,15 @@
   width: 18px;
   height: 18px;
   background: var(--ink);
-  border-radius: 50%;
+  border-radius: 63% 43% 60% 48%;
+  transition: scale var(--duration);
   left: calc(var(--p, 0%) + var(--adjust, 1px));
+}
+
+.rm-slider input[type="range"]:active {
+  cursor: grabbing;
+}
+
+.rm-slider:active::after {
+  scale: 1.15;
 }

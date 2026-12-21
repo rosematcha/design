@@ -39,8 +39,15 @@
   pointer-events: none;
 }
 
-.rm-field:hover {
-  background: var(--wash);
+.rm-field,
+.rm-select select {
+  transition: background-color var(--duration);
+}
+
+@media (hover: hover) {
+  .rm-field:hover {
+    background: var(--wash);
+  }
 }
 
 /* Date range */
@@ -186,8 +193,10 @@
   box-shadow: inset 0 1px #ffffff14, 0 2px 3px #0002;
 }
 
-.rm-select select:hover {
-  background: var(--wash);
+@media (hover: hover) {
+  .rm-select select:hover {
+    background: var(--wash);
+  }
 }
 
 .rm-select option {

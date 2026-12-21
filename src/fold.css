@@ -36,8 +36,14 @@
   transform: rotate(-90deg);
 }
 
-.rm-fold > button:hover {
-  color: var(--accent);
+.rm-fold > button {
+  transition: color var(--duration);
+}
+
+@media (hover: hover) {
+  .rm-fold > button:hover {
+    color: var(--accent);
+  }
 }
 
 .rm-fold > button small {

@@ -14,8 +14,14 @@
   box-shadow: inset 0 1px #ffffff14, 0 2px 3px #0002;
 }
 
-.rm-menu > button:hover {
-  background: var(--wash);
+.rm-menu > button {
+  transition: background-color var(--duration);
+}
+
+@media (hover: hover) {
+  .rm-menu > button:hover {
+    background: var(--wash);
+  }
 }
 
 .rm-menu > button svg {
@@ -86,9 +92,11 @@
   color: var(--accent);
 }
 
-.rm-menu-bulk button:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (hover: hover) {
+  .rm-menu-bulk button:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
 .rm-menu-action {
@@ -101,8 +109,10 @@
   transition: background-color var(--duration);
 }
 
-.rm-menu-action:hover {
-  background: var(--wash);
+@media (hover: hover) {
+  .rm-menu-action:hover {
+    background: var(--wash);
+  }
 }
 
 @media (max-width: 650px) {
@@ -119,5 +129,11 @@
   .rm-menu-panel,
   .rm-menu > button svg {
     transition: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .rm-menu-action {
+    height: 44px;
   }
 }

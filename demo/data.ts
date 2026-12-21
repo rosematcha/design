@@ -69,29 +69,29 @@ type RawFilm = readonly [
 ];
 
 const RAW_FILMS: readonly RawFilm[] = [
-  ['The Salt Year', 'opens', 'Opens Friday · 70MM at Rialto', [1, 2, 3], ALL_DAYS],
+  ['The Salt Year', 'opens', 'Opens Friday, 70MM at Rialto', [1, 2, 3], ALL_DAYS],
   ['Paper Lanterns', 'opens', 'Opens Friday', [0, 2, 3, 4], ALL_DAYS],
   ['Low Tide Radio', 'opens', 'Opens Wednesday', [2, 4], [5, 6]],
-  ['Every Other Sunday', 'last', 'Last theater · ends Thursday', [1], ALL_DAYS],
-  ['Glass Orchard', 'last', 'Down to 2 theaters · ends Monday', [0, 3], [0, 1, 2, 3]],
-  ['Northbound (1974)', 'events', 'One night · 35MM · Tuesday 7:30p', [1], [4]],
+  ['Every Other Sunday', 'last', 'Last theater, ends Thursday', [1], ALL_DAYS],
+  ['Glass Orchard', 'last', 'Down to 2 theaters, ends Monday', [0, 3], [0, 1, 2, 3]],
+  ['Northbound (1974)', 'events', 'One night, 35MM, Tuesday 7:30p', [1], [4]],
   [
     'The Quiet Engine: Director’s Cut',
     'events',
-    'Two nights · Q&A Saturday',
+    'Two nights, Q&A Saturday',
     [0, 2],
     [1, 2],
     ['Lantern', 'Orpheum'],
   ],
-  ['Midnight Matinee: Signal Lost', 'events', 'One night · Saturday 11:59p', [0], [1]],
-  ['A Field in Winter', 'free', 'Free · Sunday 2:00p', [1], [2]],
+  ['Midnight Matinee: Signal Lost', 'events', 'One night, Saturday 11:59p', [0], [1]],
+  ['A Field in Winter', 'free', 'Free, Sunday 2:00p', [1], [2]],
   ['Harbor Lights', 'main', '', [0, 2, 3, 4, 6], ALL_DAYS],
   ['Copperhead Road Trip', 'main', '', [2, 3, 4, 5, 6], ALL_DAYS],
   ['Small Hours', 'main', 'IMAX at Orpheum 14', [0, 2, 4], ALL_DAYS],
   ['The Long Arithmetic', 'main', '', [2, 3, 4, 6], ALL_DAYS],
   ['Tin Comet', 'main', 'Open captions Sunday at Bijou Northside', [2, 3, 4], ALL_DAYS],
   ['Second Winter', 'coming', 'Opens December 25', [0, 2, 3, 4], []],
-  ['Marrow & Gold', 'coming', 'Opens December 25 · IMAX', [2, 4], []],
+  ['Marrow & Gold', 'coming', 'Opens December 25, IMAX', [2, 4], []],
 ];
 
 export const FILMS: readonly FilmRecord[] = RAW_FILMS.map(

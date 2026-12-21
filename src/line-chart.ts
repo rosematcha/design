@@ -166,6 +166,7 @@ function syncHits(
     btn.style.left = `${String(geom.left + geom.step * index)}px`;
     btn.style.width = `${String(geom.step)}px`;
     btn.setAttribute('aria-pressed', String(index === selected));
+    btn.tabIndex = index === Math.max(selected, 0) ? 0 : -1;
   });
 }
 

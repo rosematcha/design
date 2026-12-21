@@ -15,11 +15,17 @@
   background: none;
   border: 0;
   cursor: pointer;
+  transition: color var(--duration);
 }
 
-.rm-tabs [role="tab"]:hover,
 .rm-tabs [role="tab"][aria-selected="true"] {
   color: var(--ink);
+}
+
+@media (hover: hover) {
+  .rm-tabs [role="tab"]:hover {
+    color: var(--ink);
+  }
 }
 
 .rm-tabs [role="tab"] > span {

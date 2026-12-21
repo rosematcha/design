@@ -74,14 +74,6 @@
   resize: vertical;
 }
 
-.rm-input:focus-visible,
-.rm-textarea:focus-visible,
-.rm-number:focus-visible {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
-}
-
 .rm-input[aria-invalid="true"],
 .rm-textarea[aria-invalid="true"],
 .rm-number[aria-invalid="true"] {

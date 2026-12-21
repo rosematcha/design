@@ -51,8 +51,8 @@
   color: var(--ink);
 }
 
-.at:not(:last-child)::after {
-  content: " · ";
+.at:not(:last-child) {
+  margin-right: 14px;
 }
 
 pre {

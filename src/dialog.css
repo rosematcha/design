@@ -1,3 +1,7 @@
+html {
+  scrollbar-gutter: stable;
+}
+
 html:has(dialog.rm-dialog[open]) {
   overflow: hidden;
 }
@@ -24,6 +28,16 @@ dialog.rm-dialog {
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   color: var(--muted);
+  transition: color var(--duration), border-color var(--duration), background-color var(--duration);
+}
+
+@media (pointer: coarse) {
+  .rm-dialog-close {
+    top: 6px;
+    right: 6px;
+    width: 44px;
+    height: 44px;
+  }
 }
 
 .rm-dialog-close svg {
@@ -150,11 +164,6 @@ dialog.rm-dialog h2 {
   border: 1px solid var(--edge);
   border-radius: var(--radius-sm);
   padding: 8px 10px;
-}
-
-dialog.rm-dialog :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
 }
 
 [data-contrast] dialog.rm-dialog {
