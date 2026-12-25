@@ -49,7 +49,7 @@ For standalone HTML without a bundler, copy `dist/` to `./assets/` and link `./a
 ### Two Tiers: Personal vs. Professional
 | Dimension | Personal (default) | Professional (`data-project="professional"`) |
 |---|---|---|
-| Fonts | `Bricolage Grotesque` + `Outfit` (`./fonts/personal.css`) | `Space Grotesk` + `Public Sans` (`./fonts/professional.css`) |
+| Fonts | `Red Hat Display` + `Outfit` (`./fonts/personal.css`) | `Space Grotesk` + `Public Sans` (`./fonts/professional.css`) |
 | Numeral motion | `nudge(el, 'up' \| 'down')` (`-4px` `scale(1.035)`, `0°` tilt) | `createOdometer(el, slots)` (mechanical digit roll) |
 | Icons | Subject-specific Arc SVG motifs encouraged | Crisp monochrome Arc SVG icons |
 

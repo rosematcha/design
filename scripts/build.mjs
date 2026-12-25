@@ -36,9 +36,9 @@ const DEMO_ASSETS = [
   'empty.css',
   'icons.js',
   'fonts/personal.css',
-  'fonts/bricolage-grotesque.woff2',
+  'fonts/red-hat-display.woff2',
   'fonts/outfit.woff2',
-  'fonts/bricolagegrotesque-OFL.txt',
+  'fonts/redhatdisplay-OFL.txt',
   'fonts/outfit-OFL.txt',
 ];
 
